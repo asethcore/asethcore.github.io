@@ -1591,6 +1591,19 @@ html:not(.darkmode) .music-box.playing .music-overlay {
   filter: saturate(0.85) contrast(0.98);
 }
 
+figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers both the image and caption horizontally */
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
 /* ---- photo gallery ---- */
 .photos-panel .post-body {
   max-width: none;
