@@ -844,43 +844,33 @@ html.darkmode #theme-toggle .icon-sun {
 @media (max-width: 560px) {
   .lb-inner {
     grid-template-columns: 80px minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
     gap: 8px 10px;
-  }
 
-  .lb-feature {
-    grid-row: 1 / 3;
-    align-self: start;
-  }
-
-  .lb-poster {
-    height: auto;
-    aspect-ratio: 2 / 3;
+    padding: 10px;
   }
 
   #content a.lb-title {
+    padding-top: 0;
+
     font-size: 16px;
   }
 
   .lb-stars {
     font-size: 14px;
+    letter-spacing: 0.5px;
   }
 
   .lb-date {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .lb-meta {
-    gap: 8px;
-    min-height: 16px;
+    gap: 6px;
+    min-height: 14px;
   }
 
   .lb-thumbs {
-    grid-column: 1 / -1;
-
-    margin-top: 2px;
-
-    gap: 6px;
+    gap: 4px;
   }
 }
 
