@@ -43,7 +43,7 @@
       <h2>Reading</h2>
       <div class="rows">
         {% set library_page = get_page(path="library.md") %}
-        {% for h in library_page.toc | slice(end=5) %}
+        {% for h in library_page.toc | slice(end=4) %}
         {% set parts = h.title | split(pat="|") %}
         <div class="row">
           <a href="{{ get_url(path="@/library.md") }}#{{ h.id }}">{{ parts.0 | trim }}</a>
@@ -94,7 +94,22 @@
       </div>
     </div>
   </div>
+
+  <div class="letterboxd-section" data-animate style="--stagger:6">
+    <h2>Watching</h2>
+    <div class="lb-card">
+      <div class="letterboxd">
+        <p class="letterboxd-loading">hol up its loading give it some time <span class="spinner" aria-hidden="true"></span></p>
+      </div>
+      <p class="lb-source">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32ZM80,144a16,16,0,1,1,16-16A16,16,0,0,1,80,144Zm48,48a16,16,0,1,1,16-16A16,16,0,0,1,128,192Zm0-96a16,16,0,1,1,16-16A16,16,0,0,1,128,96Zm48,48a16,16,0,1,1,16-16A16,16,0,0,1,176,144Z" opacity="0.2"></path><path d="M232,216H183.36A103.95,103.95,0,1,0,128,232H232a8,8,0,0,0,0-16ZM40,128a88,88,0,1,1,88,88A88.1,88.1,0,0,1,40,128Zm88-24a24,24,0,1,0-24-24A24,24,0,0,0,128,104Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,128,72Zm24,104a24,24,0,1,0-24,24A24,24,0,0,0,152,176Zm-32,0a8,8,0,1,1,8,8A8,8,0,0,1,120,176Zm56-24a24,24,0,1,0-24-24A24,24,0,0,0,176,152Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,176,120ZM80,104a24,24,0,1,0,24,24A24,24,0,0,0,80,104Zm0,32a8,8,0,1,1,8-8A8,8,0,0,1,80,136Z"></path></svg>
+        Recently on <a href="https://letterboxd.com/vaeseth/" target="_blank" rel="noopener noreferrer">Letterboxd</a>
+      </p>
+    </div>
+  </div>
+
   <script type="text/javascript" src="{{ get_url(path="micros.js") }}"></script>
   <script type="text/javascript" src="{{ get_url(path="music.js") }}"></script>
+  <script type="text/javascript" src="{{ get_url(path="letterboxd.js") }}"></script>
 </article>
 {% endblock %}

@@ -27,6 +27,40 @@ client.on("messageCreate", async (message) => {
 	if (message.author.bot) return;
 	if (message.channelId !== CHANNEL_ID) return;
 
+	const remove = message.cleanContent.trim().match(/^rm\s+(\d+)$/i);
+
+	if (remove) {
+		const count = parseInt(remove[1], 10);
+		if (count < 1) {
+			await message.react("❌");
+			return;
+		}
+
+		try {
+			const res = await fetch(`${WORKER_URL}/remove`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${WORKER_TOKEN}`,
+				},
+				body: JSON.stringify({ count }),
+			});
+
+			if (res.ok) {
+				const { removed } = await res.json();
+				await message.react(removed > 0 ? "🗑️" : "🤷");
+			} else {
+				console.error("remove error:", res.status, await res.text());
+				await message.react("❌");
+			}
+		} catch (err) {
+			console.error("remove failed:", err);
+			await message.react("❌");
+		}
+
+		return;
+	}
+
 	try {
 		const res = await fetch(`${WORKER_URL}/submit`, {
 			method: "POST",

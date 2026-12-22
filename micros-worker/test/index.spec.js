@@ -50,4 +50,51 @@ describe("micros worker", () => {
 		expect(micros[0].text).toBe("second");
 		expect(micros[1].text).toBe("first");
 	});
+
+	it("removes the latest entries with /remove", async () => {
+		const headers = { "Content-Type": "application/json", Authorization: `Bearer ${env.MICROS_TOKEN}` };
+
+		for (const [text, time] of [
+			["first", "2026-08-26T10:00:00Z"],
+			["second", "2026-08-26T11:00:00Z"],
+			["third", "2026-08-26T12:00:00Z"],
+		]) {
+			await worker.fetch(
+				request("https://example.com/submit", { method: "POST", headers, body: JSON.stringify({ text, time }) }),
+				env,
+				createExecutionContext()
+			);
+		}
+
+		const response = await worker.fetch(
+			request("https://example.com/remove", { method: "POST", headers, body: JSON.stringify({ count: 2 }) }),
+			env,
+			createExecutionContext()
+		);
+		expect(response.status).toBe(200);
+
+		const data = await response.json();
+		expect(data.removed).toBe(2);
+		expect(data.micros.map((m) => m.text)).toEqual(["first"]);
+	});
+
+	it("rejects /remove without a token or with a bad count", async () => {
+		const noAuth = await worker.fetch(
+			request("https://example.com/remove", { method: "POST", body: JSON.stringify({ count: 1 }) }),
+			env,
+			createExecutionContext()
+		);
+		expect(noAuth.status).toBe(401);
+
+		const badCount = await worker.fetch(
+			request("https://example.com/remove", {
+				method: "POST",
+				headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.MICROS_TOKEN}` },
+				body: JSON.stringify({ count: 0 }),
+			}),
+			env,
+			createExecutionContext()
+		);
+		expect(badCount.status).toBe(400);
+	});
 });

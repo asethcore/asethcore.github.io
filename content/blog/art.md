@@ -17,6 +17,6 @@ honestly art does not require critics, but sir the critics say…, the critics c
 
 this is how i feel about art, and maybe it can be changed, yo no se?
 
-P.S.: state of art, the title state of art i think i ought to make it clear what this title means cause it could be taken in the non intended way (art has happened). the title state of art this title is not about what i think is the state of art nowadays but it refers to ars as a state of mind, like freedom, what is freedom? state of mind the same way i intend what is art? state of mind hence the title state of art.
+P.S.: state of art, the title state of art i think i ought to make it clear what this title means cause it could be taken in the non intended way (art has happened). the title state of art this title is not about what i think is the state of art nowadays but it refers to art as a state of mind, like freedom, what is freedom? state of mind the same way i intend what is art? state of mind hence the title state of art.
 
 “i etched the face of a stopwatch on the back of a raindrop…” - Alex Turner (Piledriver Waltz)

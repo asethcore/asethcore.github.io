@@ -95,10 +95,38 @@ export default {
 					return json({ type: 4, data: { content: "empty micro", flags: 64 } });
 				}
 
+				const lastToken = await env.MICROS_KV.get("last_interaction").catch(() => null);
+				const isReplay = Boolean(body.token) && body.token === lastToken;
+
+				const removeMatch = text.match(/^rm\s+(\d+)$/i);
+				if (removeMatch) {
+					const count = parseInt(removeMatch[1], 10);
+					if (count < 1) {
+						return json({ type: 4, data: { content: "give me a number of 1 or more", flags: 64 } });
+					}
+					if (isReplay) {
+						return json({ type: 4, data: { content: "already handled that one", flags: 64 } });
+					}
+
+					const micros = await readMicros(env.MICROS_KV);
+					const removed = micros.splice(0, count);
+					await env.MICROS_KV.put(KEY, JSON.stringify(micros));
+					if (body.token) {
+						await env.MICROS_KV.put("last_interaction", body.token);
+					}
+
+					return json({
+						type: 4,
+						data: {
+							content: `🗑️ removed ${removed.length} micro${removed.length === 1 ? "" : "s"}`,
+							flags: 64,
+						},
+					});
+				}
+
 				const reply = { type: 4, data: { content: `✅ ${text.slice(0, 200)}`, flags: 64 } };
 
-				const lastToken = await env.MICROS_KV.get("last_interaction").catch(() => null);
-				if (body.token && body.token === lastToken) {
+				if (isReplay) {
 					return json(reply);
 				}
 
@@ -151,6 +179,31 @@ export default {
 			await env.MICROS_KV.put(KEY, JSON.stringify(trimmed));
 
 			return json(trimmed, 201);
+		}
+
+		if (request.method === "POST" && url.pathname === "/remove") {
+			const auth = request.headers.get("Authorization") || "";
+			if (auth !== `Bearer ${env.MICROS_TOKEN}`) {
+				return json({ error: "unauthorized" }, 401);
+			}
+
+			let body;
+			try {
+				body = await request.json();
+			} catch {
+				return json({ error: "invalid json" }, 400);
+			}
+
+			const count = Math.floor(Number(body.count));
+			if (!Number.isFinite(count) || count < 1) {
+				return json({ error: "count must be 1 or more" }, 400);
+			}
+
+			const micros = await readMicros(env.MICROS_KV);
+			const removed = micros.splice(0, count);
+			await env.MICROS_KV.put(KEY, JSON.stringify(micros));
+
+			return json({ removed: removed.length, micros });
 		}
 
 		return json({ error: "not found" }, 404);
