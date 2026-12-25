@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>bookshelf</title>
   <link rel="icon" type="image/x-icon" href="https://asethcore.github.io/favicon.ico" />
-  <link rel="stylesheet" href="https://asethcore.github.io/styles.css?v=16" />
+  <link rel="stylesheet" href="https://asethcore.github.io/styles.css?v=30" />
   <link rel="preload" href="https://asethcore.github.io/fonts/inter-normal-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="preload" href="https://asethcore.github.io/fonts/newsreader-normal-var.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <script>
@@ -19,66 +19,445 @@
   <script type="text/javascript" src="https://asethcore.github.io/search.js" defer></script>
 </head>
 
-<body>
+<body class="bookshelf-page">
 <main id="content">
   
+
+
+<script>document.documentElement.classList.add("js");</script>
+
+<div class="shelf-experience">
+  <header class="shelf-header">
+    <div class="shelf-heading">
+      <nav class="back shelf-back">
+        <a href="https://asethcore.github.io/">← <em>home</em></a>
+      </nav>
+      <div class="shelf-sub"><p>every book i've picked up, with when i finished it and how i rated it. click a book for details.</p>
+</div>
+    </div>
+  </header>
+
+  <div class="filter-panel" id="filter-panel" hidden>
+    <p class="filter-panel-title">filter the shelf</p>
+    <button class="filter-option is-active" type="button" data-filter="all" aria-pressed="true">
+      <span>all books</span><span class="filter-count">9</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="fiction" aria-pressed="false">
+      <span>fiction</span><span class="filter-count">2</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="greek-epic" aria-pressed="false">
+      <span>greek epic</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="literary-fiction" aria-pressed="false">
+      <span>literary fiction</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="manga" aria-pressed="false">
+      <span>manga</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="memoir" aria-pressed="false">
+      <span>memoir</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="non-fiction" aria-pressed="false">
+      <span>non-fiction</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="short-stories" aria-pressed="false">
+      <span>short stories</span><span class="filter-count">1</span>
+    </button>
+    
+    
+    <button class="filter-option" type="button" data-filter="thriller" aria-pressed="false">
+      <span>thriller</span><span class="filter-count">1</span>
+    </button>
+    
+  </div>
+
+  <ul class="bookshelf" id="bookshelf" role="list">
+    
+    
+    <li class="bookshelf__slot book-item spine-greek-epic" data-genre="greek-epic" style="--pages: 560">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-the-odyssey"
+        aria-label="The Odyssey by Homer, currently reading, rated 5 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/the-odyssey.jpg" alt="" width="359" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-manga" data-genre="manga" style="--pages: 7400">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-vagabond"
+        aria-label="Vagabond by Takehiko Inoue, finished 2025, rated 5 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/vagabond.jpg" alt="" width="359" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-memoir" data-genre="memoir" style="--pages: 192">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-running"
+        aria-label="What I Talk About When I Talk About Running by Haruki Murakami, finished 2025, rated 5 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/running.jpg" alt="" width="316" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-fiction" data-genre="fiction" style="--pages: 467">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-kafka-on-the-shore"
+        aria-label="Kafka on the Shore by Haruki Murakami, finished 2025, rated 5 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/kafka-on-the-shore.jpg" alt="" width="337" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-thriller" data-genre="thriller" style="--pages: 304">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-the-girl-on-the-landing"
+        aria-label="The Girl on the Landing by Paul Torday, finished 2025, rated 3 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/the-girl-on-the-landing.jpg" alt="" width="341" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-short-stories" data-genre="short-stories" style="--pages: 110">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-desire"
+        aria-label="Desire by Haruki Murakami, finished 2024, rated 2 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/desire.jpg" alt="" width="321" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-fiction" data-genre="fiction" style="--pages: 77">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-metamorphosis"
+        aria-label="Metamorphosis by Franz Kafka, finished 2024, rated 4 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/metamorphosis.jpg" alt="" width="316" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-non-fiction" data-genre="non-fiction" style="--pages: 448">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-homo-deus"
+        aria-label="Homo Deus by Yuval Noah Harari, finished 2024, rated 2 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/homo-deus.jpg" alt="" width="345" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+    
+    <li class="bookshelf__slot book-item spine-literary-fiction" data-genre="literary-fiction" style="--pages: 296">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine has-cover" type="button" aria-expanded="false" aria-controls="card-norwegian-wood"
+        aria-label="Norwegian Wood by Haruki Murakami, finished 2024, rated 4 out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          
+          <img class="book-cover" src="https://asethcore.github.io/covers/norwegian-wood.jpg" alt="" width="336" height="520" loading="eager" decoding="async" />
+          
+        </span>
+      </button>
+    </li>
+    
+  </ul>
+
+  <div class="shelf-cards">
+    
+    
+    <article class="shelf-card" id="card-the-odyssey" aria-label="The Odyssey details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">greek epic</span>
+      <h2 class="card-title">The Odyssey</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Homer</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>currently reading</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>560</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;the-odyssey&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-vagabond" aria-label="Vagabond details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">manga</span>
+      <h2 class="card-title">Vagabond</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Takehiko Inoue</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2025</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>7400</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;vagabond&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-running" aria-label="What I Talk About When I Talk About Running details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">memoir</span>
+      <h2 class="card-title">What I Talk About When I Talk About Running</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Haruki Murakami</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2025</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>192</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;running&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-kafka-on-the-shore" aria-label="Kafka on the Shore details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">fiction</span>
+      <h2 class="card-title">Kafka on the Shore</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Haruki Murakami</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2025</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>467</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 5 out of 5"><span aria-hidden="true">★★★★★</span> 5/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;kafka-on-the-shore&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-the-girl-on-the-landing" aria-label="The Girl on the Landing details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">thriller</span>
+      <h2 class="card-title">The Girl on the Landing</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Paul Torday</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2025</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>304</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 3 out of 5"><span aria-hidden="true">★★★☆☆</span> 3/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;the-girl-on-the-landing&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-desire" aria-label="Desire details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">short stories</span>
+      <h2 class="card-title">Desire</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Haruki Murakami</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2024</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>110</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 2 out of 5"><span aria-hidden="true">★★☆☆☆</span> 2/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;desire&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-metamorphosis" aria-label="Metamorphosis details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">fiction</span>
+      <h2 class="card-title">Metamorphosis</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Franz Kafka</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2024</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>77</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 4 out of 5"><span aria-hidden="true">★★★★☆</span> 4/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;metamorphosis&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-homo-deus" aria-label="Homo Deus details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">non-fiction</span>
+      <h2 class="card-title">Homo Deus</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Yuval Noah Harari</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2024</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>448</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 2 out of 5"><span aria-hidden="true">★★☆☆☆</span> 2/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;homo-deus&#x2F;">read thoughts</a>
+    </article>
+    
+    
+    <article class="shelf-card" id="card-norwegian-wood" aria-label="Norwegian Wood details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">literary fiction</span>
+      <h2 class="card-title">Norwegian Wood</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>Haruki Murakami</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>2024</dd></div>
+        <div class="card-row"><dt>Pages</dt><dd>296</dd></div>
+      </dl>
+      <p class="card-rating" aria-label="rated 4 out of 5"><span aria-hidden="true">★★★★☆</span> 4/5</p>
+      <a class="card-link" href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;norwegian-wood&#x2F;">read thoughts</a>
+    </article>
+    
+  </div>
+
+  <p class="shelf-hint">
+    <span class="hint-fine">hover a book to peek · click to pin the card</span>
+    <span class="hint-touch">tap a book to open its card</span>
+    <span class="hint-sep" aria-hidden="true">·</span>
+    <span id="shelf-status" aria-live="polite">9 books on the shelf</span>
+  </p>
+
+  <div class="shelf-backdrop" id="shelf-backdrop" aria-hidden="true"></div>
+</div>
+
+<div class="shelf-fallback">
   <nav class="back">
     <a href="https://asethcore.github.io/">← <em>home</em></a>
   </nav>
   <h1>bookshelf</h1>
-  <div class="page-desc"><p>every book i've picked up, with when i finished it and how i rated it. click a title for the full review.</p>
+  <div class="page-desc"><p>every book i've picked up, with when i finished it and how i rated it. click a book for details.</p>
+</div>
+  <ul class="shelf-fallback-list">
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;the-odyssey&#x2F;">The Odyssey</a></strong>
+      <span>Homer · greek epic · reading now · 5/5</span>
+      <p>not finished yet (just picked after watching the odyssey).</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;vagabond&#x2F;">Vagabond</a></strong>
+      <span>Takehiko Inoue · manga · 2025 · 5/5</span>
+      <p>not really a book but a manga, it gives you a lot of things to self reflect on, the whole journey of musashi in search of power becomes into why does he need it in the first place.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;running&#x2F;">What I Talk About When I Talk About Running</a></strong>
+      <span>Haruki Murakami · memoir · 2025 · 5/5</span>
+      <p>a non fiction book from murakami where he really talks about running, not running from things or problems but running as a habit.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;kafka-on-the-shore&#x2F;">Kafka on the Shore</a></strong>
+      <span>Haruki Murakami · fiction · 2025 · 5/5</span>
+      <p>ahhh this one had me impressed the way the story evolves... story wise it truly is a very well written novel especially the forest part.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;the-girl-on-the-landing&#x2F;">The Girl on the Landing</a></strong>
+      <span>Paul Torday · thriller · 2025 · 3/5</span>
+      <p>i had no idea that this was a psychological thriller when i picked it... it felt really boring for the most of it, it was only the last that became somewhat interesting for me.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;desire&#x2F;">Desire</a></strong>
+      <span>Haruki Murakami · short stories · 2024 · 2/5</span>
+      <p>a collection of short stories, i dont have much to say about this, the only two stories i remember is the first one the bakery attack something and the second one is the metamorphosis in which a roach turns into a human,an absurd one.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;metamorphosis&#x2F;">Metamorphosis</a></strong>
+      <span>Franz Kafka · fiction · 2024 · 4/5</span>
+      <p>i would want to read it again if somehow the ending changed to a happy one, truly one of the sadistic piece of work i have read till this point.</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;homo-deus&#x2F;">Homo Deus</a></strong>
+      <span>Yuval Noah Harari · non-fiction · 2024 · 2/5</span>
+      <p>i believe the perspective this book brought was only suitable for the people in that time... after a while it starts entering that fictional zone</p>
+    </li>
+    
+    
+    <li>
+      <strong><a href="https:&#x2F;&#x2F;asethcore.github.io&#x2F;books&#x2F;norwegian-wood&#x2F;">Norwegian Wood</a></strong>
+      <span>Haruki Murakami · literary fiction · 2024 · 4/5</span>
+      <p>this being the first ever novel that i read id say it was a pretty good start... after reading what people think of murakami&#x27;s work as some sort of male glazy, id like to lean back on that</p>
+    </li>
+    
+  </ul>
 </div>
 
-  
-  <div class="book-grid">
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#the-odyssey">The Odyssey</a></div>
-    <div>Homer</div>
-    <div><time>reading</time></div>
-    <div class="book-stars" aria-label="5 out of 5 stars">★★★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#vagabond">Vagabond</a></div>
-    <div>Takehiko Inoue</div>
-    <div><time>2025</time></div>
-    <div class="book-stars" aria-label="5 out of 5 stars">★★★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#running">What I Talk About When I Talk About Running</a></div>
-    <div>Haruki Murakami</div>
-    <div><time>2025</time></div>
-    <div class="book-stars" aria-label="5 out of 5 stars">★★★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#kafka-on-the-shore">Kafka on the Shore</a></div>
-    <div>Haruki Murakami</div>
-    <div><time>2025</time></div>
-    <div class="book-stars" aria-label="5 out of 5 stars">★★★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#the-girl-on-the-landing">The Girl on the Landing</a></div>
-    <div>Paul Torday</div>
-    <div><time>2025</time></div>
-    <div class="book-stars" aria-label="3 out of 5 stars">★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#desire">Desire</a></div>
-    <div>Haruki Murakami</div>
-    <div><time>2024</time></div>
-    <div class="book-stars" aria-label="2 out of 5 stars">★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#metamorphosis">Metamorphosis</a></div>
-    <div>Franz Kafka</div>
-    <div><time>2024</time></div>
-    <div class="book-stars" aria-label="4 out of 5 stars">★★★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#homo-deus">Homo Deus</a></div>
-    <div>Yuval Noah Harari</div>
-    <div><time>2024</time></div>
-    <div class="book-stars" aria-label="2 out of 5 stars">★★</div>
-    
-    <div class="book-grid-title"><a href="https://asethcore.github.io/library/#norwegian-wood">Norwegian Wood</a></div>
-    <div>Haruki Murakami</div>
-    <div><time>2024</time></div>
-    <div class="book-stars" aria-label="4 out of 5 stars">★★★★</div>
-    
-  </div>
-  
+<script type="text/javascript" src="https://asethcore.github.io/bookshelf.js?v=6" defer></script>
 
 </main>
 
@@ -93,6 +472,11 @@
 </footer>
 
 <div class="float-actions">
+  
+  <button id="filter-trigger" aria-label="filter books by genre" aria-expanded="false" aria-controls="filter-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+  </button>
+  
   <button id="search-toggle" aria-label="search" aria-expanded="false" aria-controls="search-panel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
   </button>
