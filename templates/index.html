@@ -16,7 +16,7 @@
           <p>notes, thoughts, letters, essays that would otherwise disappear into the void.</p>
         </div>
         <div class="row">
-          <a href="{{ get_url(path="@/books.md") }}">Books</a>
+          <a href="{{ get_url(path="@/books/_index.md") }}">Books</a>
           <p>what i'm reading, what i've read, and what's waiting on the pile.</p>
         </div>
         <div class="row">
@@ -42,12 +42,11 @@
     <div class="column" data-animate style="--stagger:4">
       <h2>Reading</h2>
       <div class="rows">
-        {% set library_page = get_page(path="library.md") %}
-        {% for h in library_page.toc | slice(end=4) %}
-        {% set parts = h.title | split(pat="|") %}
+        {% set books_section = get_section(path="books/_index.md") %}
+        {% for b in books_section.pages | slice(end=4) %}
         <div class="row">
-          <a href="{{ get_url(path="@/library.md") }}#{{ h.id }}">{{ parts.0 | trim }}</a>
-          <p>{% if parts | length > 1 %}{{ parts.1 | trim }}{% else %}from the shelf{% endif %}</p>
+          <a href="{{ b.permalink }}">{{ b.title }}</a>
+          <p>{{ b.extra.author }} · {% if b.extra.finished == "reading" %}reading now{% else %}{{ b.extra.finished }}{% endif %}</p>
         </div>
         {% endfor %}
       </div>

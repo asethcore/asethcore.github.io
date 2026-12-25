@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ page.extra.author }}{% endblock %}
+{% block content %}
+  <nav class="back">
+    <a href="{{ get_url(path="@/books/_index.md") }}">← <em>books</em></a>
+  </nav>
+  <nav class="crumbs" aria-label="breadcrumb">
+    <a href="{{ get_url(path="@/_index.md") }}"><span class="dot" aria-hidden="true"></span><span class="lbl">home</span></a><span class="conn" aria-hidden="true"></span><a href="{{ get_url(path="@/books/_index.md") }}"><span class="dot" aria-hidden="true"></span><span class="lbl">books</span></a><span class="conn" aria-hidden="true"></span><span aria-current="page"><span class="dot" aria-hidden="true"></span><span class="lbl">{{ page.title }}</span></span>
+  </nav>
+
+  <article class="book-review book-review-page">
+    <header class="book-review-head">
+      {% if page.extra.cover %}
+      <img class="book-review-cover" src="{{ get_url(path='covers/' ~ page.extra.cover) }}" alt="" width="{{ page.extra.cover_w | default(value=340) }}" height="{{ page.extra.cover_h | default(value=520) }}" />
+      {% endif %}
+      <div class="book-review-info">
+        <span class="book-review-genre">{{ page.extra.genre }}</span>
+        <h1 class="book-review-title">{{ page.title }}</h1>
+        <p class="book-review-author">{{ page.extra.author }}</p>
+        <p class="book-review-meta">
+          <span class="book-stars" aria-label="rated {{ page.extra.rating }} out of 5">{% for i in range(end=page.extra.rating) %}★{% endfor %}{% for i in range(start=page.extra.rating, end=5) %}☆{% endfor %}</span>
+          <span>{{ page.extra.rating }}/5</span>
+          {% if page.extra.pages %}<span>·</span><span>{{ page.extra.pages }} pages</span>{% endif %}
+          <span>·</span>
+          <span>{% if page.extra.finished == "reading" %}currently reading{% else %}finished {{ page.extra.finished }}{% endif %}</span>
+        </p>
+      </div>
+    </header>
+    <div class="book-body">
+      {{ page.content | safe }}
+    </div>
+  </article>
+{% endblock %}

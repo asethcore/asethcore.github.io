@@ -1,20 +1,105 @@
 {% extends "base.html" %}
-{% block title %}{{ page.title }}{% endblock %}
+{% block title %}{{ section.title }}{% endblock %}
+{% block bodyclass %}bookshelf-page{% endblock %}
 {% block content %}
+{% set books = section.extra.books %}
+{% set genres = books | map(attribute="genre") | unique | sort %}
+<script>document.documentElement.classList.add("js");</script>
+
+<div class="shelf-experience">
+  <header class="shelf-header">
+    <div class="shelf-heading">
+      <nav class="back shelf-back">
+        <a href="{{ get_url(path="@/_index.md") }}">← <em>home</em></a>
+      </nav>
+      <div class="shelf-sub">{{ section.content | safe }}</div>
+    </div>
+  </header>
+
+  <div class="filter-panel" id="filter-panel" hidden>
+    <p class="filter-panel-title">filter the shelf</p>
+    <button class="filter-option is-active" type="button" data-filter="all" aria-pressed="true">
+      <span>all books</span><span class="filter-count">{{ books | length }}</span>
+    </button>
+    {% for g in genres %}
+    {% set gslug = g | slugify %}
+    <button class="filter-option" type="button" data-filter="{{ gslug }}" aria-pressed="false">
+      <span>{{ g }}</span><span class="filter-count">{{ books | filter(attribute="genre", value=g) | length }}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <ul class="bookshelf" id="bookshelf" role="list">
+    {% for b in books %}
+    {% set gslug = b.genre | slugify %}
+    <li class="bookshelf__slot book-item spine-{{ gslug }}" data-genre="{{ gslug }}" style="--pages: {{ b.pages | default(value=250) }}">
+      <span class="bookshelf__shadow" aria-hidden="true"></span>
+      <button class="bookshelf__book book-spine{% if b.cover %} has-cover{% endif %}" type="button" aria-expanded="false" aria-controls="card-{{ b.id }}"
+        aria-label="{{ b.title }} by {{ b.author }}, {% if b.finished == 'reading' %}currently reading{% else %}finished {{ b.finished }}{% endif %}, rated {{ b.rating }} out of 5">
+        <span class="bookshelf__pages" aria-hidden="true"></span>
+        <span class="bookshelf__top" aria-hidden="true"></span>
+        <span class="bookshelf__cover">
+          {% if b.cover %}
+          <img class="book-cover" src="{{ get_url(path='covers/' ~ b.cover) }}" alt="" width="{{ b.cover_w | default(value=340) }}" height="{{ b.cover_h | default(value=520) }}" loading="eager" decoding="async" />
+          {% else %}
+          <span class="spine-inner">
+            <span class="spine-title">{{ b.title }}</span>
+            <span class="spine-author">{{ b.author }}</span>
+          </span>
+          {% endif %}
+        </span>
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="shelf-cards">
+    {% for b in books %}
+    {% set review = get_page(path="books/" ~ b.id ~ ".md") %}
+    <article class="shelf-card" id="card-{{ b.id }}" aria-label="{{ b.title }} details">
+      <button class="card-close" type="button" aria-label="close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <span class="card-genre">{{ b.genre }}</span>
+      <h2 class="card-title">{{ b.title }}</h2>
+      <dl class="card-meta">
+        <div class="card-row"><dt>Author</dt><dd>{{ b.author }}</dd></div>
+        <div class="card-row"><dt>Finished</dt><dd>{% if b.finished == "reading" %}currently reading{% else %}{{ b.finished }}{% endif %}</dd></div>
+        {% if b.pages %}<div class="card-row"><dt>Pages</dt><dd>{{ b.pages }}</dd></div>{% endif %}
+      </dl>
+      <p class="card-rating" aria-label="rated {{ b.rating }} out of 5"><span aria-hidden="true">{% for i in range(end=b.rating) %}★{% endfor %}{% for i in range(start=b.rating, end=5) %}☆{% endfor %}</span> {{ b.rating }}/5</p>
+      {% if review %}<a class="card-link" href="{{ review.permalink }}">read thoughts</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  <p class="shelf-hint">
+    <span class="hint-fine">hover a book to peek · click to pin the card</span>
+    <span class="hint-touch">tap a book to open its card</span>
+    <span class="hint-sep" aria-hidden="true">·</span>
+    <span id="shelf-status" aria-live="polite">{{ books | length }} books on the shelf</span>
+  </p>
+
+  <div class="shelf-backdrop" id="shelf-backdrop" aria-hidden="true"></div>
+</div>
+
+<div class="shelf-fallback">
   <nav class="back">
     <a href="{{ get_url(path="@/_index.md") }}">← <em>home</em></a>
   </nav>
-  <h1>{{ page.title }}</h1>
-  <div class="page-desc">{{ page.content | safe }}</div>
-
-  {% if page.extra.books %}
-  <div class="book-grid">
-    {% for b in page.extra.books %}
-    <div class="book-grid-title"><a href="{{ get_url(path="@/library.md") }}#{{ b.id }}">{{ b.title }}</a></div>
-    <div>{{ b.author }}</div>
-    <div><time>{{ b.finished }}</time></div>
-    <div class="book-stars" aria-label="{{ b.rating }} out of 5 stars">{% for i in range(end=b.rating) %}★{% endfor %}</div>
+  <h1>{{ section.title }}</h1>
+  <div class="page-desc">{{ section.content | safe }}</div>
+  <ul class="shelf-fallback-list">
+    {% for b in books %}
+    {% set review = get_page(path="books/" ~ b.id ~ ".md") %}
+    <li>
+      <strong>{% if review %}<a href="{{ review.permalink }}">{{ b.title }}</a>{% else %}{{ b.title }}{% endif %}</strong>
+      <span>{{ b.author }} · {{ b.genre }} · {% if b.finished == "reading" %}reading now{% else %}{{ b.finished }}{% endif %} · {{ b.rating }}/5</span>
+      {% if b.note %}<p>{{ b.note }}</p>{% endif %}
+    </li>
     {% endfor %}
-  </div>
-  {% endif %}
+  </ul>
+</div>
+
+<script type="text/javascript" src="{{ get_url(path="bookshelf.js") }}?v=6" defer></script>
 {% endblock %}
